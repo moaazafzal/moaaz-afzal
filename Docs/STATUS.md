@@ -18,6 +18,7 @@ _Last updated: 2026-12-05_
 - Projects added: SmartStudy (RAG on Google Cloud) and AppShelf AI, each with its GitHub link.
 - Featured: this site (first), then the Medium article on detecting AI lies.
 - Experience: Software Engineer, Leorus Games (company page linked), Jan 2022 – Jul 2025, "Built applications and custom dashboards for analytics", skills C#, .NET Framework, Python, SQL, PostgreSQL, Firebase. Headline kept, network not notified.
+- Licenses & certifications: five DataCamp course statements of accomplishment (Introduction to SQL Oct 2025, Understanding Data Engineering Oct 2025, Intermediate SQL Jan 2026, Joining Data in SQL Feb 2026, Introduction to Relational Databases in SQL Jun 2026), each with credential ID, credential URL and skills. Share-to-feed prompts skipped. DataCamp shows 0 exam certifications; the site does not list these courses yet.
 - Cover image: `Docs/brand/linkedin-banner.png` (1584 × 396). Source `linkedin-banner.html`, re-render with `node Docs/brand/render-banner.cjs` (needs puppeteer-core and Chrome). The text starts at x = 500 because the profile photo covers the bottom-left corner.
 - Not changed on purpose: Education, languages, posts, the Sagora entry. A website field on contact info is no longer offered to free accounts, so the site is linked from Featured and About instead.
 
