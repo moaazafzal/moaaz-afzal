@@ -155,7 +155,7 @@ export default function AskMe() {
       </button>
       <div id="ask-panel" className={`ask-panel ${open ? "is-open" : ""}`} role="dialog" aria-label="Ask about Moaaz" aria-hidden={!open}>
         <div className="ask-head">
-          <img src={`${import.meta.env.BASE_URL}img/moaaz.webp`} alt="" width={36} height={36} />
+          <img src={`${import.meta.env.BASE_URL}img/moaaz-256.webp`} alt="" width={36} height={36} />
           <div>
             <b>Ask about Moaaz</b>
             <span>Answers from this site · instant</span>
