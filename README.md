@@ -43,6 +43,7 @@ The site lives under `/moaaz-afzal/`, set by `base` in `vite.config.ts`. If the 
 ```
 index.html                     meta tags, fonts, favicon
 public/                        static files (favicon, og.jpg, img/moaaz.webp)
+Docs/brand/                    LinkedIn cover image (HTML source, render script, PNG); not part of the site build
 src/data/content.ts            ALL text: profile, stats, pillars, case study, projects, career, skills, links
 src/three/ParticleField.ts     hero point cloud (shader, noise → lattice morph)
 src/components/Sections.tsx    page sections
