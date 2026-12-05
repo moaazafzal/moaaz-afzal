@@ -49,7 +49,7 @@ export function Cursor() {
       x = e.clientX;
       y = e.clientY;
       const t = e.target as HTMLElement;
-      const hot = !!t.closest("a, button, .work-card, .sphere, canvas.game-canvas");
+      const hot = !!t.closest("a, button, .proj-card, .sphere, canvas.game-canvas");
       ring.current?.classList.toggle("hot", hot);
     };
     const loop = () => {

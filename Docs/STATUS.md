@@ -4,19 +4,21 @@ _Last updated: 2026-12-05_
 
 ## Done
 
-- Full one-page site: hero point cloud, about, pillars, Sagora case study, career timeline, work tabs (Studio 5, Mobile 12, Web 8, XR & Sim 2, Roblox 1), toolbox and skill sphere, reviews, "Sort the Deeds" game, contact, Ask panel.
+- One-page site positioned as **AI & Data Engineer**: hero point cloud, about with stats, three pillars (data engineering, AI & LLMs, analytics & applications), Sagora case study, six projects, career timeline, toolbox and skill sphere, "Sort the Deeds" game, contact, Ask panel.
+- Game-developer material removed on the owner's request (2026-12-05): game work tabs, studio, store links, install counts, Fiverr reviews, Fiverr/Upwork/studio links, Games & 3D and XR skill groups.
+- Career: Data Engineer at Sagora (2026), MSc ULB & VUB (2025 – 2027), Software Engineer at Leorus Games (2022 – 2025: applications and analytics dashboards; C# / .NET, Python, SQL, PostgreSQL, Firebase), developer then team lead in Lahore (2018 – 2021), BSc GCU Lahore (2014 – 2018).
 - Checked at 1440×900 and 390×844: no horizontal overflow, no console errors, game and Ask panel work with mouse, keyboard and touch.
 - Deploys to GitHub Pages from `main` through GitHub Actions.
 
 ## Owner to confirm
 
-- **Aqua Games** role and dates are shown as "Game Developer & Founder, 2021 – 2025". Correct them in `career` in `src/data/content.ts` if they differ.
-- **Sagora dates**: the site follows LinkedIn (Jun – Sep 2026). One older CV says 06/2022.
+- **Sagora dates**: the site follows LinkedIn (Jun – Sep 2026). One CV says 06/2022 – present.
+- **2018 – 2021 entry** combines Husain Tech Lab and Arcadian Lab as "Developer, then Team Lead" (no "game" in the title). Remove it if not wanted.
 - **Open to work**: not stated on the site, because the LinkedIn setting is visible to recruiters only.
 
 ## Ideas for later
 
+- Make the database benchmark repo public so its card can link to it.
+- A live demo link for SmartStudy (the Cloud Run URL returned HTTP 500 on 2026-12-05, so it is not linked).
 - Custom domain (then change `base` in `vite.config.ts` and the URLs in `index.html`).
-- Short video loops in the work cards instead of still images.
 - A downloadable CV without private details.
-- Light theme toggle.

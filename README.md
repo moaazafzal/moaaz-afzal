@@ -1,25 +1,24 @@
 # Moaaz Afzal: portfolio
 
-Personal site of Moaaz Afzal, data engineer and game developer in Brussels.
+Personal site of Moaaz Afzal, AI & data engineer in Brussels.
 
 **Live:** https://moaazafzal.github.io/moaaz-afzal/
 
-One page that covers both halves of the work: the data side (the Sagora legal-deeds pipeline) and the games side (Pixel Harbor Studio, mobile, web, XR and Roblox titles).
+One page about data and AI work: ETL pipelines, OCR and LLM extraction, RAG, databases and analytics. The featured case study is the Sagora legal-deeds pipeline.
 
 ## What's on the page
 
 | Section | What it does |
 | --- | --- |
-| Hero | Three.js point cloud that turns from random noise into stacked "tables" as you scroll (the site's theme: messy data into structure) |
+| Hero | Three.js point cloud that turns from random noise into stacked "tables" as you scroll (messy data into structure) |
 | About | Photo, short story, count-up stats |
-| What I do | Three pillars: data and AI, games, XR and simulation |
+| What I do | Three pillars: data engineering, AI & LLMs, analytics & applications |
 | Case study | Sagora pipeline in six steps (classify, select, read, extract, validate, load); the line fills as you scroll |
+| Projects | Six cards: Sagora pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI, distributed database benchmark, Bingo AI, speaker recognition thesis |
 | Career | Timeline of jobs and degrees |
-| Work | Tabs: Studio, Mobile, Web, XR & Sim, Roblox; cards link to stores or playable builds |
-| Toolbox | Skill chips plus a sphere of tools you can drag |
-| Reviews | Fiverr quotes in a marquee |
-| Playground | "Sort the Deeds", a small canvas game: route Belgian journal headings (FR/NL/DE) into the right bin |
-| Contact | Email, copy button, links |
+| Toolbox | Skill groups plus a sphere of tools you can drag |
+| Playground | "Sort the Deeds", a small canvas game: route Belgian journal headings (FR/NL/DE) into the right bin, like the classifier does |
+| Contact | Email, copy button, LinkedIn, GitHub |
 | Ask about me | Floating Q&A panel. It matches keywords against the site's own text. No AI model, no server, no tracking |
 
 ## Run it
@@ -42,23 +41,25 @@ The site lives under `/moaaz-afzal/`, set by `base` in `vite.config.ts`. If the 
 ## Where things are
 
 ```
-index.html                 meta tags, fonts, favicon
-public/                    static files (favicon, og.jpg, img/)
-src/data/content.ts        ALL text: profile, stats, case study, career, work, skills, reviews, links
-src/three/ParticleField.ts hero point cloud (shader, noise → lattice morph)
-src/components/Sections.tsx  page sections
-src/components/Chrome.tsx    loader, cursor, nav, scroll progress
-src/components/SortGame.tsx  "Sort the Deeds" canvas game
-src/components/AskMe.tsx     local Q&A panel (intents + answers)
-src/components/SkillSphere.tsx  draggable tool sphere
-src/styles/main.css        all styles (dark theme, breakpoints 1024 / 820 / 560)
-src/App.tsx                scene setup, Lenis smooth scroll, GSAP scroll animations
+index.html                     meta tags, fonts, favicon
+public/                        static files (favicon, og.jpg, img/moaaz.webp)
+src/data/content.ts            ALL text: profile, stats, pillars, case study, projects, career, skills, links
+src/three/ParticleField.ts     hero point cloud (shader, noise → lattice morph)
+src/components/Sections.tsx    page sections
+src/components/Chrome.tsx      loader, cursor, nav, scroll progress
+src/components/SortGame.tsx    "Sort the Deeds" canvas game
+src/components/AskMe.tsx       local Q&A panel (intents + answers)
+src/components/SkillSphere.tsx draggable tool sphere
+src/styles/main.css            all styles (dark theme, breakpoints 1024 / 820 / 560)
+src/App.tsx                    scene setup, Lenis smooth scroll, GSAP scroll animations
 ```
 
 To change text, edit `src/data/content.ts`. Ask-panel answers live in `src/components/AskMe.tsx` and should stay in line with that file.
+
+`public/og.jpg` is the link-preview image (1200×630). After changing the hero, retake it from the built site.
 
 More notes for whoever works on this next: [Docs/AGENTS.md](Docs/AGENTS.md) and [Docs/STATUS.md](Docs/STATUS.md).
 
 ## Credits
 
-Inspired by the layout ideas of [red1-for-hek/portfolio-website](https://github.com/red1-for-hek/portfolio-website) (MIT). No code or assets were copied; everything here is written from scratch. Game art belongs to the respective games.
+Inspired by the layout ideas of [red1-for-hek/portfolio-website](https://github.com/red1-for-hek/portfolio-website) (MIT). No code or assets were copied; everything here is written from scratch.

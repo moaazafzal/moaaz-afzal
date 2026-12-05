@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ParticleField } from "./three/ParticleField";
 import { Cursor, Loader, Nav, Progress } from "./components/Chrome";
-import { About, CaseStudy, Career, Contact, Hero, Pillars, Play, Reviews, Skills, Work } from "./components/Sections";
+import { About, CaseStudy, Career, Contact, Hero, Pillars, Play, Projects, Skills } from "./components/Sections";
 import AskMe from "./components/AskMe";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -176,10 +176,9 @@ export default function App() {
         <About />
         <Pillars />
         <CaseStudy />
+        <Projects />
         <Career />
-        <Work />
         <Skills />
-        <Reviews />
         <Play />
         <Contact />
       </main>

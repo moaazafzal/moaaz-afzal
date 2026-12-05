@@ -12,56 +12,63 @@ type Intent = { keys: string[]; answer: Answer };
 
 const INTENTS: Intent[] = [
   {
-    keys: ["data", "engineer", "pipeline", "etl", "sagora", "weddell", "legal", "deed", "moniteur", "ocr", "llm", "postgres", "sql"],
+    keys: ["sagora", "weddell", "legal", "deed", "moniteur", "internship", "case study", "pipeline", "etl"],
     answer: {
       text: "In 2026 I worked as a data engineer at Sagora (Weddell) in Brussels. I built an end-to-end pipeline that classified 19M+ Belgian legal publications into 14 categories, read the deeds with OCR and language models, and loaded them into a database I designed. I compared seven LLMs and brought the estimated cost for about 4 million deeds down to around €2,000.",
       link: { label: "Read the case study", href: "#case" },
     },
   },
   {
-    keys: ["game", "games", "unity", "mobile", "android", "ios", "play store", "installs", "c#"],
+    keys: ["data engineer", "data", "database", "postgres", "sql", "warehouse", "schema", "quality"],
     answer: {
-      text: "Seven years in Unity and C#: 100+ mobile games shipped for publishers and clients, the biggest with 10M+ installs on Google Play, plus browser games and a Roblox experience. Since 2026 I also run my own studio, Pixel Harbor Studio, with five games live.",
-      link: { label: "See the games", href: "#work" },
+      text: "I build data systems end to end: Python and SQL ETL, relational modelling (star schema, DBML), PostgreSQL, data-quality checks and Docker. My main project so far is the Sagora legal-deeds pipeline; I also benchmarked Citus, sharded MongoDB and PostgreSQL for a ULB databases course.",
+      link: { label: "See projects", href: "#projects" },
     },
   },
   {
-    keys: ["studio", "pixel harbor", "own game", "indie"],
+    keys: ["ai", "llm", "gpt", "gemini", "rag", "vector", "embedding", "ocr", "machine learning", "ml", "model", "agent"],
     answer: {
-      text: "Pixel Harbor Studio is my own indie studio. Shard Drone, Lumenwatch, Combward, Gate Rush and Fluid It Up! are live on Google Play; I designed, built, tested and published each one.",
-      link: { label: "Studio games", href: "#work" },
+      text: "On the AI side: OCR and schema-based LLM extraction with a validated evaluation set (Sagora), SmartStudy, a RAG tutor on Google Cloud with Vertex AI embeddings and MongoDB Atlas Vector Search, a Minimax / CSP game AI, and a speaker-recognition model for my BSc thesis.",
+      link: { label: "See projects", href: "#projects" },
     },
   },
   {
-    keys: ["xr", "vr", "mixed reality", "quest", "simulation", "openxr", "training", "warehouse", "fleet"],
+    keys: ["project", "projects", "built", "github", "portfolio", "smartstudy", "appshelf"],
     answer: {
-      text: "I build VR / XR simulations in Unity with OpenXR, the XR Interaction Toolkit and AR Foundation: Workshop MR (mixed reality safety training) and Fleetfloor (a warehouse robot-fleet simulator). Both run in a browser too.",
-      link: { label: "Try them", href: "#work" },
+      text: "Six projects are on this page: the Sagora legal-deeds pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI (app-store data platform with FastAPI, PostgreSQL and Celery), a distributed database benchmark, a Bingo AI and my speaker-recognition thesis.",
+      link: { label: "Projects", href: "#projects" },
     },
   },
   {
-    keys: ["study", "studies", "education", "master", "msc", "ulb", "vub", "university", "degree", "bachelor"],
+    keys: ["leorus", "before", "previous", "experience", "software engineer", "dashboard", "analytics", ".net", "c#", "firebase", "lahore"],
     answer: {
-      text: "I'm doing an MSc in Computer Science at ULB and VUB in Brussels (2025 – 2027), specialising in Data Science and AI. Before that, a BSc in Computer Science at GC University Lahore, with a thesis on machine-learning speaker recognition.",
+      text: "From 2022 to 2025 I was a software engineer at Leorus Games, building applications and custom analytics dashboards with C# / .NET, Python, SQL, PostgreSQL and Firebase. Before that, developer and then team lead in Lahore (2018 – 2021).",
+      link: { label: "Career", href: "#career" },
+    },
+  },
+  {
+    keys: ["study", "studies", "education", "master", "msc", "ulb", "vub", "university", "degree", "bachelor", "thesis"],
+    answer: {
+      text: "I'm doing an MSc in Computer Science at ULB and VUB in Brussels (Sep 2025 – Aug 2027), specialising in Data Science and AI: machine learning, databases, AI agents. Before that, a BSc in Computer Science at GC University Lahore, with a thesis on machine-learning speaker recognition.",
       link: { label: "Career & education", href: "#career" },
     },
   },
   {
-    keys: ["skill", "skills", "stack", "tech", "tools", "language", "python", "typescript"],
+    keys: ["skill", "skills", "stack", "tech", "tools", "python", "cloud", "docker", "claude", "liveops"],
     answer: {
-      text: "Data side: Python, SQL, PostgreSQL, ETL, OCR, LLM extraction and evaluation, Docker, pytest. Game side: Unity, C#, Three.js, TypeScript, Luau, Blender, OpenXR, plus ads, purchases and analytics.",
-      link: { label: "Skills", href: "#skills" },
+      text: "Python, SQL, PostgreSQL, ETL, Docker, Git, pytest and Claude Code for data engineering, plus analytics and LiveOps; OCR, LLM extraction and evaluation, RAG, vector search and LangChain for AI; Google Cloud, MongoDB Atlas, Firebase, FastAPI, Streamlit and C# / .NET around them.",
+      link: { label: "Toolbox", href: "#skills" },
     },
   },
   {
-    keys: ["hire", "available", "job", "work with", "freelance", "contract", "open to", "opportunit", "rate", "price"],
+    keys: ["hire", "available", "job", "work with", "freelance", "contract", "open to", "opportunit", "role", "position"],
     answer: {
-      text: "For data engineering or AI roles, and for Unity or game projects, the quickest way to reach me is email. I'm based in Brussels.",
+      text: "For data engineering and AI roles, the quickest way to reach me is email. I'm based in Brussels.",
       link: { label: "Email me", href: links.email },
     },
   },
   {
-    keys: ["contact", "email", "mail", "reach", "linkedin", "github", "message"],
+    keys: ["contact", "email", "mail", "reach", "linkedin", "message"],
     answer: {
       text: "Email moaazafzal@gmail.com, or find me on LinkedIn and GitHub. Links are at the bottom of the page.",
       link: { label: "Contact", href: "#contact" },
@@ -76,31 +83,29 @@ const INTENTS: Intent[] = [
     answer: { text: "English (C1), Urdu (native), and beginner French and Dutch." },
   },
   {
-    keys: ["review", "client", "fiverr", "rating", "testimonial"],
-    answer: {
-      text: "On Fiverr I have a 5.0 rating from 118 client reviews, mostly Unity development, ads and in-app purchase integration.",
-      link: { label: "Read some", href: "#reviews" },
-    },
-  },
-  {
-    keys: ["mini game", "sort", "play", "fun", "game on this"],
-    answer: { text: "Try Sort the Deeds: route Belgian journal headings into the right bin before they land.", link: { label: "Play it", href: "#play" } },
+    keys: ["mini game", "sort", "play", "fun", "classifier"],
+    answer: { text: "Try Sort the Deeds: route Belgian journal headings into the right bin before they land. It's the first job my pipeline does, 19 million times.", link: { label: "Play it", href: "#play" } },
   },
   {
     keys: ["hello", "hi", "hey", "salut", "hallo"],
-    answer: { text: "Hi! Ask me about my data engineering work, my games, my studies or how to reach me." },
+    answer: { text: "Hi! Ask me about my data engineering work, my AI projects, my studies or how to reach me." },
   },
 ];
 
-const SUGGESTIONS = ["What did you build at Sagora?", "Which games have you shipped?", "How can I hire you?", "What are you studying?"];
+const SUGGESTIONS = ["What did you build at Sagora?", "Which AI projects have you built?", "What are you studying?", "How can I hire you?"];
 
 function answerFor(q: string): Answer {
   const s = q.toLowerCase();
+  const words = s.split(/[^a-z0-9#.+]+/);
   let best: Intent | null = null;
   let bestScore = 0;
   for (const it of INTENTS) {
     let score = 0;
-    for (const k of it.keys) if (s.includes(k)) score += k.length > 4 ? 2 : 1;
+    for (const k of it.keys) {
+      // short keys ("ai", "ml", "hi") must be whole words, or "available" would match "ai"
+      const hit = k.length <= 3 ? words.includes(k) : s.includes(k);
+      if (hit) score += k.length > 4 ? 2 : 1;
+    }
     if (score > bestScore) {
       best = it;
       bestScore = score;

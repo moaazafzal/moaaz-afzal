@@ -4,14 +4,15 @@ Read this before changing the site. It applies to any tool or person.
 
 ## Rules
 
-1. **Facts come from public sources only.** The text in `src/data/content.ts` is based on the public LinkedIn profile, the owner's CV and the store listings. Do not add internal numbers from Sagora/Weddell work (accuracy scores, client names, internal file names). The case study states only what LinkedIn already says publicly.
-2. **No private data.** No phone number, home address, date of birth or CV download. The email shown is the public work address.
-3. **Install counts** are Google Play bucket floors ("1M+", "500K+") as shown on the store. The headline "22M+" is the sum of those floors for listed games. If you add or remove a game with a badge, recompute it and update `stats` in `content.ts`, the `index.html` meta description and the Ask answers.
-4. **Ask panel is local.** `AskMe.tsx` matches keywords; it must never call an external API or LLM, and its first message says so. Keep answers in sync with `content.ts`.
-5. **Original work only.** Do not copy code or assets from the reference portfolio or from other sites. Game images in `public/img/` are the owner's own store art.
-6. **Base path.** Everything is served under `/moaaz-afzal/`. Use `import.meta.env.BASE_URL` (the `asset()` helper in `Sections.tsx`) for files in `public/`.
-7. **Performance.** The hero renders 9,000 points on desktop and 3,600 on phones, and stops rendering once "What I do" is on screen. Keep it that way; check `prefers-reduced-motion` still works after animation changes.
-8. **Text must never overflow.** After layout changes, check 1440×900, 1024×768 and 390×844 (mobile). The hero name lines are `white-space: nowrap`; keep their font size small enough for 360 px wide phones.
+1. **Positioning: AI & data engineer.** The owner decided (Dec 2026) that this site presents him as an AI and data engineer only. Do not add game-development roles, game portfolios, store links, install counts, Fiverr/Upwork links or game client reviews. Earlier jobs stay in the timeline, described by the data and software work they involved.
+2. **Facts come from the owner's own sources.** LinkedIn (public text), his CV, what he told us directly, and the READMEs of his own GitHub repos. Do not add internal numbers from Sagora/Weddell work (accuracy scores, client names, internal file names). The case study states only what LinkedIn already says publicly.
+3. **No private data.** No phone number, home address, date of birth or CV download. The email shown is the public work address.
+4. **Private repos are not linked.** The distributed database benchmark repo is private, so its card says "Course project" with no link. Only link repos that are public.
+5. **Ask panel is local.** `AskMe.tsx` matches keywords; it must never call an external API or LLM, and its first message says so. Keep answers in sync with `content.ts`. Keys of 3 letters or fewer match whole words only.
+6. **Original work only.** Do not copy code or assets from the reference portfolio or other sites.
+7. **Base path.** Everything is served under `/moaaz-afzal/`. Use `import.meta.env.BASE_URL` (the `asset()` helper in `Sections.tsx`) for files in `public/`.
+8. **Performance.** The hero renders 9,000 points on desktop and 3,600 on phones, and stops rendering once "What I do" is on screen. Check `prefers-reduced-motion` still works after animation changes.
+9. **Text must never overflow.** After layout changes, check 1440×900, 1024×768 and 390×844 (mobile). The hero name lines are `white-space: nowrap`; keep their font size small enough for 360 px wide phones.
 
 ## Checking a change
 
@@ -19,7 +20,7 @@ Read this before changing the site. It applies to any tool or person.
 npm run build && npm run preview -- --port 4317
 ```
 
-Then open http://localhost:4317/moaaz-afzal/ at desktop and phone sizes. Things to look at: hero intro, scroll morph, case-study line fill, work tabs, the game (start it and sort a few cards), the Ask panel (tap a suggestion), contact links, and that the page has no horizontal scroll.
+Then open http://localhost:4317/moaaz-afzal/ at desktop and phone sizes. Look at: hero intro, scroll morph, stats count-up, case-study line fill, project cards, timeline, toolbox, the game (start it and sort a few cards), the Ask panel (tap a suggestion), contact links, and that the page has no horizontal scroll.
 
 ## Publishing
 

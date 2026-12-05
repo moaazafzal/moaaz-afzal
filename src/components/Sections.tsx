@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { career, caseStudy, links, pillars, profile, reviews, skills, stats, work, workTabs, type WorkTab } from "../data/content";
+import { career, caseStudy, links, pillars, profile, projects, skillGroups, skills, stats } from "../data/content";
 import SkillSphere from "./SkillSphere";
 import SortGame from "./SortGame";
 
@@ -17,7 +17,7 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="hero-inner">
         <p className="kicker" data-hero>
-          <span className="pulse" /> {profile.location}
+          <span className="pulse" /> {profile.title} · {profile.location}
         </p>
         <h1 className="hero-name" aria-label={profile.name}>
           <span className="line" data-split>
@@ -38,10 +38,10 @@ export function Hero() {
         </p>
         <div className="hero-cta" data-hero>
           <a className="btn btn-accent" href="#case">
-            See the data case study
+            See the case study
           </a>
-          <a className="btn" href="#work">
-            Browse my games
+          <a className="btn" href="#projects">
+            Browse projects
           </a>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function About() {
             About me
           </p>
           <h2 className="h2" data-reveal>
-            Two crafts, <em>one habit</em>: measure everything.
+            Messy data in, <em>trusted answers</em> out.
           </h2>
           {profile.about.map((p, i) => (
             <p className="lead" key={i} data-reveal>
@@ -103,7 +103,7 @@ export function Pillars() {
           What I do
         </p>
         <h2 className="h2" data-reveal>
-          Three kinds of work, one engineer.
+          From raw files to answers you can trust.
         </h2>
         <div className="pillars">
           {pillars.map((p) => (
@@ -196,7 +196,7 @@ export function Career() {
           Career & education
         </p>
         <h2 className="h2" data-reveal>
-          From game studios in Lahore to data in Brussels.
+          From software in Lahore to data in Brussels.
         </h2>
         <div className="timeline" data-timeline>
           <div className="timeline-line">
@@ -209,6 +209,13 @@ export function Career() {
               <h3>{c.title}</h3>
               <h4>{c.place}</h4>
               <p>{c.text}</p>
+              {c.stack && (
+                <ul className="chips tl-chips">
+                  {c.stack.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
               <span className="tl-kind mono">{c.kind === "study" ? "education" : "work"}</span>
             </article>
           ))}
@@ -218,60 +225,57 @@ export function Career() {
   );
 }
 
-/* ------------------------------------------------------------------ work */
+/* -------------------------------------------------------------- projects */
 
-export function Work() {
-  const [tab, setTab] = useState<WorkTab>("Studio");
-  const items = work[tab];
+export function Projects() {
   return (
-    <section className="section" id="work">
+    <section className="section" id="projects">
       <div className="wrap">
-        <div className="work-head">
-          <div>
-            <p className="eyebrow" data-reveal>
-              Selected work
-            </p>
-            <h2 className="h2" data-reveal>
-              Games and simulations you can play right now.
-            </h2>
-          </div>
-          <div className="tabs" role="tablist" data-reveal>
-            {workTabs.map((t) => (
-              <button key={t} role="tab" aria-selected={t === tab} className={t === tab ? "on" : ""} onClick={() => setTab(t)}>
-                {t} <sup>{work[t].length}</sup>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={`work-grid ${items[0].shape}`} key={tab}>
-          {items.map((w, i) => (
-            <a className={`work-card ${w.shape}`} href={w.url} target="_blank" rel="noreferrer" key={w.title} style={{ animationDelay: `${i * 60}ms` }}>
-              <div className="work-img">
-                <img src={asset(w.image)} alt={w.title} loading="lazy" />
-                {w.badge && <span className="badge">{w.badge} installs</span>}
-              </div>
-              <div className="work-body">
-                <div className="work-title">
-                  {w.icon && <img className="work-icon" src={asset(w.icon)} alt="" loading="lazy" width={40} height={40} />}
-                  <div>
-                    <h3>{w.title}</h3>
-                    <span className="mono">{w.kind}</span>
-                  </div>
-                </div>
-                {w.blurb && <p>{w.blurb}</p>}
-                <span className="work-cta">{w.cta} ↗</span>
-              </div>
-            </a>
-          ))}
+        <p className="eyebrow" data-reveal>
+          Projects
+        </p>
+        <h2 className="h2" data-reveal>
+          Things I've built with data and AI.
+        </h2>
+        <div className="proj-grid">
+          {projects.map((p, i) => {
+            const inner = (
+              <>
+                <span className="proj-num mono">{String(i + 1).padStart(2, "0")}</span>
+                <span className="proj-kicker mono">{p.kicker}</span>
+                <h3>{p.title}</h3>
+                <p>{p.blurb}</p>
+                <ul className="chips">
+                  {p.stack.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <span className={`proj-cta ${p.link ? "" : "muted"}`}>
+                  {p.link ? `${p.link.label} ${p.link.href.startsWith("#") ? "→" : "↗"}` : p.note}
+                </span>
+              </>
+            );
+            return p.link ? (
+              <a
+                className="proj-card"
+                href={p.link.href}
+                key={p.title}
+                data-reveal
+                {...(p.link.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
+              >
+                {inner}
+              </a>
+            ) : (
+              <article className="proj-card" key={p.title} data-reveal>
+                {inner}
+              </article>
+            );
+          })}
         </div>
         <p className="work-note" data-reveal>
-          Install counts are Google Play's public buckets (floors), except Arcade Dairy (App Store, my own figure). More in my{" "}
-          <a href={links.gamePortfolio} target="_blank" rel="noreferrer">
-            game developer portfolio
-          </a>{" "}
-          and on my studio site,{" "}
-          <a href={links.studio} target="_blank" rel="noreferrer">
-            Pixel Harbor Studio
+          More code on{" "}
+          <a href={links.github} target="_blank" rel="noreferrer">
+            GitHub
           </a>
           .
         </p>
@@ -281,12 +285,6 @@ export function Work() {
 }
 
 /* ---------------------------------------------------------------- skills */
-
-const SKILL_GROUPS = [
-  { name: "Data & AI", items: ["Python", "SQL", "PostgreSQL", "ETL pipelines", "Star schema / DBML", "OCR", "LLM extraction & evaluation", "Docker", "pytest", "AI agents"] },
-  { name: "Games & 3D", items: ["Unity", "C#", "Three.js", "TypeScript / React", "Luau (Roblox)", "Blender", "Shaders"] },
-  { name: "XR & product", items: ["OpenXR", "XR Interaction Toolkit", "AR Foundation", "AdMob & mediation", "In-app purchases", "Analytics & LiveOps"] },
-];
 
 export function Skills() {
   return (
@@ -299,7 +297,7 @@ export function Skills() {
           <h2 className="h2" data-reveal>
             Tools I reach for.
           </h2>
-          {SKILL_GROUPS.map((g) => (
+          {skillGroups.map((g) => (
             <div className="skill-group" key={g.name} data-reveal>
               <h3 className="mono">{g.name}</h3>
               <ul className="chips">
@@ -313,43 +311,6 @@ export function Skills() {
         <div data-reveal>
           <SkillSphere items={skills} />
           <p className="sphere-hint mono">drag to spin</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------- reviews */
-
-export function Reviews() {
-  const row = [...reviews, ...reviews];
-  return (
-    <section className="section reviews" id="reviews">
-      <div className="wrap">
-        <p className="eyebrow" data-reveal>
-          Clients say
-        </p>
-        <h2 className="h2" data-reveal>
-          5.0 from 118 reviews on{" "}
-          <a href={links.fiverr} target="_blank" rel="noreferrer">
-            Fiverr
-          </a>
-          .
-        </h2>
-      </div>
-      <div className="marquee" aria-label="Client reviews">
-        <div className="marquee-track">
-          {row.map((r, i) => (
-            <figure className="review" key={i} aria-hidden={i >= reviews.length}>
-              <span className="stars" aria-label="5 stars">
-                ★★★★★
-              </span>
-              <blockquote>{r.quote}</blockquote>
-              <figcaption className="mono">
-                {r.name} · {r.country}
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </div>
     </section>
@@ -392,9 +353,7 @@ export function Contact() {
   const socials = [
     { label: "LinkedIn", href: links.linkedin },
     { label: "GitHub", href: links.github },
-    { label: "Fiverr", href: links.fiverr },
-    { label: "Upwork", href: links.upwork },
-    { label: "Pixel Harbor Studio", href: links.studio },
+    { label: "Email", href: links.email },
   ];
   return (
     <section className="section contact" id="contact">
@@ -403,8 +362,8 @@ export function Contact() {
           Contact
         </p>
         <h2 className="contact-big" data-reveal>
-          Have data to tame <br />
-          or a game to ship?
+          Got messy data? <br />
+          Let's talk.
         </h2>
         <div className="contact-row" data-reveal>
           <a className="btn btn-accent btn-lg" href={links.email}>
