@@ -24,7 +24,7 @@ export const profile = {
   title: "AI & Data Engineer",
   roles: ["data pipelines", "LLM extraction tools", "RAG systems", "ETL workflows", "analytics dashboards"],
   location: "Brussels, Belgium",
-  email: "moaazafzal@gmail.com",
+  email: "afzalmoaaz@gmail.com",
   photo: "img/moaaz.webp",
   tagline: "I turn messy documents into clean, structured data that people and AI agents can query.",
   about: [
@@ -116,7 +116,7 @@ export const career: CareerItem[] = [
     when: "2022",
     title: "Software Engineer",
     place: "Leorus Games",
-    text: "2022 – 2025. Built applications and custom dashboards for analytics.",
+    text: "Jan 2022 – Jul 2025. Built applications and custom dashboards for analytics.",
     kind: "work",
     stack: ["C# / .NET", "Python", "SQL", "PostgreSQL", "Firebase"],
   },
@@ -204,7 +204,7 @@ export const skills = [
 ] as const;
 
 export const links = {
-  email: "mailto:moaazafzal@gmail.com",
+  email: "mailto:afzalmoaaz@gmail.com",
   linkedin: "https://www.linkedin.com/in/moaaz-afzal-b5a242440/",
   github: "https://github.com/moaazafzal",
 } as const;

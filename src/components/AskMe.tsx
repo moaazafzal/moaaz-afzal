@@ -70,7 +70,7 @@ const INTENTS: Intent[] = [
   {
     keys: ["contact", "email", "mail", "reach", "linkedin", "message"],
     answer: {
-      text: "Email moaazafzal@gmail.com, or find me on LinkedIn and GitHub. Links are at the bottom of the page.",
+      text: "Email afzalmoaaz@gmail.com, or find me on LinkedIn and GitHub. Links are at the bottom of the page.",
       link: { label: "Contact", href: "#contact" },
     },
   },
