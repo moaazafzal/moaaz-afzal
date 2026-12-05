@@ -28,28 +28,28 @@ const INTENTS: Intent[] = [
   {
     keys: ["ai", "llm", "gpt", "gemini", "rag", "vector", "embedding", "ocr", "machine learning", "ml", "model", "agent"],
     answer: {
-      text: "On the AI side: OCR and schema-based LLM extraction with a validated evaluation set (Sagora), SmartStudy, a RAG tutor on Google Cloud with Vertex AI embeddings and MongoDB Atlas Vector Search, a Minimax / CSP game AI, and a speaker-recognition model for my BSc thesis.",
+      text: "On the AI side: OCR and schema-based LLM extraction with a validated evaluation set (Sagora), SmartStudy, a RAG tutor on Google Cloud with Vertex AI embeddings and MongoDB Atlas Vector Search and a Minimax / CSP game AI.",
       link: { label: "See projects", href: "#projects" },
     },
   },
   {
     keys: ["project", "projects", "built", "github", "portfolio", "smartstudy", "appshelf"],
     answer: {
-      text: "Six projects are on this page: the Sagora legal-deeds pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI (app-store data platform with FastAPI, PostgreSQL and Celery), a distributed database benchmark, a Bingo AI and my speaker-recognition thesis.",
+      text: "Five projects are on this page: the Sagora legal-deeds pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI (app-store data platform with FastAPI, PostgreSQL and Celery), a distributed database benchmark and a Bingo AI.",
       link: { label: "Projects", href: "#projects" },
     },
   },
   {
-    keys: ["leorus", "before", "previous", "experience", "software engineer", "dashboard", "analytics", ".net", "c#", "firebase", "lahore"],
+    keys: ["leorus", "before", "previous", "experience", "software engineer", "dashboard", "analytics", ".net", "c#", "firebase"],
     answer: {
-      text: "From 2022 to 2025 I was a software engineer at Leorus Games, building applications and custom analytics dashboards with C# / .NET, Python, SQL, PostgreSQL and Firebase. Before that, developer and then team lead in Lahore (2018 – 2021).",
+      text: "From 2022 to 2025 I was a software engineer at Leorus Games, building applications and custom analytics dashboards with C# / .NET, Python, SQL, PostgreSQL and Firebase.",
       link: { label: "Career", href: "#career" },
     },
   },
   {
-    keys: ["study", "studies", "education", "master", "msc", "ulb", "vub", "university", "degree", "bachelor", "thesis"],
+    keys: ["study", "studies", "education", "master", "msc", "ulb", "vub", "university", "degree"],
     answer: {
-      text: "I'm doing an MSc in Computer Science at ULB and VUB in Brussels (Sep 2025 – Aug 2027), specialising in Data Science and AI: machine learning, databases, AI agents. Before that, a BSc in Computer Science at GC University Lahore, with a thesis on machine-learning speaker recognition.",
+      text: "I'm doing an MSc in Computer Science at ULB and VUB in Brussels (Sep 2025 – Aug 2027), specialising in Data Science and AI: machine learning, databases, AI agents.",
       link: { label: "Career & education", href: "#career" },
     },
   },

@@ -196,7 +196,7 @@ export function Career() {
           Career & education
         </p>
         <h2 className="h2" data-reveal>
-          From software in Lahore to data in Brussels.
+          From software engineering to data and AI.
         </h2>
         <div className="timeline" data-timeline>
           <div className="timeline-line">

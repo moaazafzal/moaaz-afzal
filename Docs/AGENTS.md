@@ -4,7 +4,7 @@ Read this before changing the site. It applies to any tool or person.
 
 ## Rules
 
-1. **Positioning: AI & data engineer.** The owner decided (Dec 2026) that this site presents him as an AI and data engineer only. Do not add game-development roles, game portfolios, store links, install counts, Fiverr/Upwork links or game client reviews. Earlier jobs stay in the timeline, described by the data and software work they involved.
+1. **Positioning: AI & data engineer.** The owner decided (Dec 2026) that this site presents him as an AI and data engineer only. Do not add game-development roles, game portfolios, store links, install counts, Fiverr/Upwork links or game client reviews. The timeline starts at Leorus Games (2022); roles before 2022 and the BSc are deliberately left out.
 2. **Facts come from the owner's own sources.** LinkedIn (public text), his CV, what he told us directly, and the READMEs of his own GitHub repos. Do not add internal numbers from Sagora/Weddell work (accuracy scores, client names, internal file names). The case study states only what LinkedIn already says publicly.
 3. **No private data.** No phone number, home address, date of birth or CV download. The email shown is the public work address.
 4. **Private repos are not linked.** The distributed database benchmark repo is private, so its card says "Course project" with no link. Only link repos that are public.

@@ -10,8 +10,7 @@
  *  - Leorus Games (Software Engineer, 2022 – 2025: applications and custom
  *    analytics dashboards; C# / .NET, Python, SQL, PostgreSQL, Firebase) and the
  *    MSc wording: given by Moaaz directly, December 2026.
- *  - Earlier roles (Husain Tech Lab 2018 – 2020, Arcadian Lab Jan – Jun 2021) and
- *    the BSc thesis: Moaaz's data engineering CV (Sep 2026).
+ *  - Roles before 2022 and the BSc are deliberately not shown (owner, Dec 2026).
  *  - Projects: the public READMEs of his GitHub repos (smartstudy-app-rag,
  *    AppShelf-AI, bingo-ai-project) and the README of his private ULB benchmark
  *    repo (distributed-db-citus-vs-citus, not linked).
@@ -120,20 +119,6 @@ export const career: CareerItem[] = [
     kind: "work",
     stack: ["C# / .NET", "Python", "SQL", "PostgreSQL", "Firebase"],
   },
-  {
-    when: "2018",
-    title: "Developer, then Team Lead",
-    place: "Husain Tech Lab · Arcadian Lab · Lahore",
-    text: "2018 – 2021. Built internal monitoring tools and used profiling and runtime analytics to guide features, then led a team of developers: mentoring, testing and performance work.",
-    kind: "work",
-  },
-  {
-    when: "2014",
-    title: "BSc Computer Science",
-    place: "GC University · Lahore",
-    text: "2014 – 2018. Thesis: a machine-learning speaker recognition system (voice feature extraction and classification).",
-    kind: "study",
-  },
 ];
 
 export type Project = {
@@ -180,13 +165,6 @@ export const projects: Project[] = [
     blurb: "Play Bingo against an AI that picks numbers with one of two strategies: Minimax look-ahead or a CSP-inspired constraint solver.",
     stack: ["Python", "Minimax", "CSP", "Pygame"],
     link: { label: "GitHub", href: "https://github.com/moaazafzal/bingo-ai-project" },
-  },
-  {
-    title: "Speaker recognition",
-    kicker: "Machine learning · BSc thesis · 2018",
-    blurb: "Identifies who is speaking from a voice recording: audio feature extraction followed by a trained classifier.",
-    stack: ["Machine learning", "Audio features", "Classification"],
-    note: "Thesis",
   },
 ];
 

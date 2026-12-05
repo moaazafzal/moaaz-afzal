@@ -14,7 +14,7 @@ One page about data and AI work: ETL pipelines, OCR and LLM extraction, RAG, dat
 | About | Photo, short story, count-up stats |
 | What I do | Three pillars: data engineering, AI & LLMs, analytics & applications |
 | Case study | Sagora pipeline in six steps (classify, select, read, extract, validate, load); the line fills as you scroll |
-| Projects | Six cards: Sagora pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI, distributed database benchmark, Bingo AI, speaker recognition thesis |
+| Projects | Five cards: Sagora pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI, distributed database benchmark, Bingo AI |
 | Career | Timeline of jobs and degrees |
 | Toolbox | Skill groups plus a sphere of tools you can drag |
 | Playground | "Sort the Deeds", a small canvas game: route Belgian journal headings (FR/NL/DE) into the right bin, like the classifier does |
