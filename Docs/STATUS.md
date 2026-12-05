@@ -17,12 +17,13 @@ _Last updated: 2026-12-05_
 - About rewritten (data and AI focus, mentions Leorus 2022–2025 and links this site).
 - Projects added: SmartStudy (RAG on Google Cloud) and AppShelf AI, each with its GitHub link.
 - Featured: this site (first), then the Medium article on detecting AI lies.
+- Experience: Software Engineer, Leorus Games (company page linked), Jan 2022 – Jul 2025, "Built applications and custom dashboards for analytics", skills C#, .NET Framework, Python, SQL, PostgreSQL, Firebase. Headline kept, network not notified.
 - Cover image: `Docs/brand/linkedin-banner.png` (1584 × 396). Source `linkedin-banner.html`, re-render with `node Docs/brand/render-banner.cjs` (needs puppeteer-core and Chrome). The text starts at x = 500 because the profile photo covers the bottom-left corner.
-- Not changed on purpose: Experience (Leorus not added), Education, languages, posts. A website field on contact info is no longer offered to free accounts, so the site is linked from Featured and About instead.
+- Not changed on purpose: Education, languages, posts, the Sagora entry. A website field on contact info is no longer offered to free accounts, so the site is linked from Featured and About instead.
 
 ## Owner to confirm
 
-- **LinkedIn leftovers**: two templated "open-source project" posts (suggest deleting); VUB start date shows Sep 2026 while ULB shows Sep 2025; the Sagora role says "Full-time"; company name there is "Sagora Finance" vs "Sagora Analytics (Weddell)" here; no languages section; default profile URL (custom one possible).
+- **LinkedIn leftovers**: two templated "open-source project" posts (suggest deleting); VUB start date shows Sep 2026 while ULB shows Sep 2025; the Sagora role says "Full-time"; Leorus has no employment type or location set; company name there is "Sagora Finance" vs "Sagora Analytics (Weddell)" here; no languages section; default profile URL (custom one possible).
 
 - **Sagora dates**: the site follows LinkedIn (Jun – Sep 2026). One CV says 06/2022 – present.
 - **Open to work**: not stated on the site, because the LinkedIn setting is visible to recruiters only.
