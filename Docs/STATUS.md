@@ -1,6 +1,17 @@
 # Status
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-06_
+
+## Local copy
+
+The local folder was removed on 2026-12-06 to free disk space. Everything is in this repo: the only untracked files were `node_modules/`, `dist/` and `tsconfig.tsbuildinfo`, which are all rebuilt. To resume:
+
+```bash
+git clone https://github.com/moaazafzal/moaaz-afzal.git
+cd moaaz-afzal && npm install && npm run dev
+```
+
+The banner render script also needs `puppeteer-core` (not a project dependency) and a local Chrome.
 
 ## Done
 
