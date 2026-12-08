@@ -21,22 +21,29 @@ const INTENTS: Intent[] = [
   {
     keys: ["data engineer", "data", "database", "postgres", "sql", "warehouse", "schema", "quality"],
     answer: {
-      text: "I build data systems end to end: Python and SQL ETL, relational modelling (star schema, DBML), PostgreSQL, data-quality checks and Docker. My main project so far is the Sagora legal-deeds pipeline; I also benchmarked Citus, sharded MongoDB and PostgreSQL for a ULB databases course.",
+      text: "I build data systems end to end: Python and SQL ETL, relational modelling (star schema, DBML), PostgreSQL, data-quality checks and Docker. My main project so far is the Sagora legal-deeds pipeline; I also built HitSeer AI, which collects app-store data into PostgreSQL around the clock, and benchmarked Citus, sharded MongoDB and PostgreSQL with a ULB course team.",
       link: { label: "See projects", href: "#projects" },
     },
   },
   {
     keys: ["ai", "llm", "gpt", "gemini", "rag", "vector", "embedding", "ocr", "machine learning", "ml", "model", "agent"],
     answer: {
-      text: "On the AI side: OCR and schema-based LLM extraction with a validated evaluation set (Sagora), SmartStudy, a RAG tutor on Google Cloud with Vertex AI embeddings and MongoDB Atlas Vector Search and a Minimax / CSP game AI.",
+      text: "On the AI side: OCR and schema-based LLM extraction with a validated evaluation set (Sagora), SmartStudy, a RAG tutor on Google Cloud built in a ULB team with Vertex AI embeddings and MongoDB Atlas Vector Search, an MCP server that lets AI agents query HitSeer's database, and a Minimax / CSP game AI.",
       link: { label: "See projects", href: "#projects" },
     },
   },
   {
-    keys: ["project", "projects", "built", "github", "portfolio", "smartstudy", "appshelf"],
+    keys: ["project", "projects", "built", "github", "portfolio", "smartstudy", "appshelf", "bingo", "benchmark"],
     answer: {
-      text: "Five projects are on this page: the Sagora legal-deeds pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI (app-store data platform with FastAPI, PostgreSQL and Celery), a distributed database benchmark and a Bingo AI.",
+      text: "Seven projects are on this page: the Sagora legal-deeds pipeline, HitSeer AI (game market intelligence, live online), SmartStudy (RAG on Google Cloud), a Play Store and App Store scraper, AppShelf AI (app-store data platform with FastAPI, PostgreSQL and Celery), a distributed database benchmark and a Bingo AI.",
       link: { label: "Projects", href: "#projects" },
+    },
+  },
+  {
+    keys: ["hitseer", "scraper", "scraping", "scrape", "crawler", "play store", "app store", "mcp", "market"],
+    answer: {
+      text: "Two of my projects collect app-store data. HitSeer AI tracks 70,000+ games from the App Store, Google Play and Steam in PostgreSQL and refreshes its live site about every hour. The scraper finds games that had no update since a chosen date, with 29,000+ games collected so far.",
+      link: { label: "See projects", href: "#projects" },
     },
   },
   {

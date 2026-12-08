@@ -14,7 +14,7 @@ One page about data and AI work: ETL pipelines, OCR and LLM extraction, RAG, dat
 | About | Photo, short story, count-up stats |
 | What I do | Three pillars: data engineering, AI & LLMs, analytics & applications |
 | Case study | Sagora pipeline in six steps (classify, select, read, extract, validate, load); the line fills as you scroll |
-| Projects | Five cards: Sagora pipeline, SmartStudy (RAG on Google Cloud), AppShelf AI, distributed database benchmark, Bingo AI |
+| Projects | Seven cards with a picture each: Sagora pipeline, HitSeer AI, SmartStudy (RAG on Google Cloud), Play Store and App Store scraper, AppShelf AI, distributed database benchmark, Bingo AI |
 | Career | Timeline of jobs and degrees |
 | Toolbox | Skill groups plus a sphere of tools you can drag |
 | Playground | "Sort the Deeds", a small canvas game: route Belgian journal headings (FR/NL/DE) into the right bin, like the classifier does |
@@ -42,8 +42,9 @@ The site lives under `/moaaz-afzal/`, set by `base` in `vite.config.ts`. If the 
 
 ```
 index.html                     meta tags, fonts, favicon
-public/                        static files (favicon, og.jpg, img/moaaz.webp)
+public/                        static files (favicon, og.jpg, img/moaaz.webp, img/projects/)
 Docs/brand/                    LinkedIn cover image (HTML source, render script, PNG); not part of the site build
+Docs/project-images/           source of the project pictures (cards.html, raw screenshots, scripts); not part of the site build
 src/data/content.ts            ALL text: profile, stats, pillars, case study, projects, career, skills, links
 src/three/ParticleField.ts     hero point cloud (shader, noise → lattice morph)
 src/components/Sections.tsx    page sections
@@ -56,6 +57,14 @@ src/App.tsx                    scene setup, Lenis smooth scroll, GSAP scroll ani
 ```
 
 To change text, edit `src/data/content.ts`. Ask-panel answers live in `src/components/AskMe.tsx` and should stay in line with that file.
+
+Project pictures: edit `Docs/project-images/cards.html`, then render them into `public/img/projects/`:
+
+```bash
+PUPPETEER=/path/to/node_modules/puppeteer-core node Docs/project-images/render.cjs          # all, or add ids: hitseer bingo
+```
+
+It needs `puppeteer-core` (not a project dependency), a local Chrome and `cwebp`. `raw.cjs` and `bingo_shot.py` in the same folder retake the screenshots.
 
 `public/og.jpg` is the link-preview image (1200×630). After changing the hero, retake it from the built site.
 

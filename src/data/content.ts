@@ -14,6 +14,12 @@
  *  - Projects: the public READMEs of his GitHub repos (smartstudy-app-rag,
  *    AppShelf-AI, bingo-ai-project) and the README of his private ULB benchmark
  *    repo (distributed-db-citus-vs-citus, not linked).
+ *  - HitSeer AI: its public README and the live site (74,801 games on 8 Dec 2026, 31 MCP
+ *    tools). Scraper: README and database of his private repo play-store-stale-games
+ *    (29,679 games on 7 Dec 2026, not linked).
+ *  - Team projects: SmartStudy (three people, named in its app) and the database
+ *    benchmark (four people, named in its report).
+ *  - Project images: Docs/project-images (how each one was made).
  */
 
 export const profile = {
@@ -126,45 +132,98 @@ export type Project = {
   kicker: string;
   blurb: string;
   stack: string[];
-  link?: { label: string; href: string };
+  /** 1200 x 750 in public/img/projects. `tag` says so when it does not show real data. */
+  image: { src: string; alt: string; tag?: string };
+  /** The first link is the one the whole card opens. */
+  links?: { label: string; href: string }[];
   note?: string;
 };
 
+/** Order matters: the first four are the wide cards, the last three the small ones. */
 export const projects: Project[] = [
   {
     title: "Legal deeds to structured data",
     kicker: "Data engineering · Sagora · 2026",
     blurb: "Classified 19M+ Belgian legal publications, then read ≈ 4M deeds with OCR and a language model into a fixed schema, validated against a hand-checked reference set and loaded into PostgreSQL.",
     stack: ["Python", "PostgreSQL", "OCR", "LLMs", "pytest"],
-    link: { label: "Read the case study", href: "#case" },
+    image: {
+      src: "img/projects/deeds.webp",
+      alt: "A scanned French deed with the company, person, role and date highlighted, each connected to a field in a database record",
+      tag: "Illustration",
+    },
+    links: [{ label: "Read the case study", href: "#case" }],
+  },
+  {
+    title: "HitSeer AI: game market intelligence",
+    kicker: "Data platform · AI agents · 2026",
+    blurb: "Collects App Store, Google Play and Steam data into PostgreSQL: charts, releases, updates, studios and ads for 70,000+ games. GitHub Actions refreshes the live site about every hour. In the full app, AI agents query the database through an MCP server with 31 tools.",
+    stack: ["Python", "PostgreSQL", "FastAPI", "React", "MCP", "GitHub Actions"],
+    image: {
+      src: "img/projects/hitseer.webp",
+      alt: "HitSeer AI overview page: 75K games tracked, 24K studios and a bar chart of game releases per day",
+    },
+    links: [
+      { label: "Live site", href: "https://hitseer-ai.web.app" },
+      { label: "GitHub", href: "https://github.com/moaazafzal/hitseer-ai" },
+    ],
   },
   {
     title: "SmartStudy: RAG tutor on Google Cloud",
-    kicker: "RAG · Cloud · 2026",
+    kicker: "RAG · Cloud · ULB team project · 2026",
     blurb: "A tutor for lecture PDFs. An upload triggers a Cloud Function that extracts and chunks the text, embeds it with Vertex AI and stores it in MongoDB Atlas Vector Search. A Streamlit app on Cloud Run answers with Gemini, cites the pages and builds quizzes.",
     stack: ["Cloud Run", "Cloud Functions", "Vertex AI", "Vector search", "LangChain", "Streamlit"],
-    link: { label: "GitHub", href: "https://github.com/moaazafzal/smartstudy-app-rag" },
+    image: {
+      src: "img/projects/smartstudy.webp",
+      alt: "A lecture PDF, a cloud of points with the five nearest to a question highlighted, and an answer that cites the PDF page",
+      tag: "Illustration",
+    },
+    links: [{ label: "GitHub", href: "https://github.com/moaazafzal/smartstudy-app-rag" }],
+  },
+  {
+    title: "Play Store and App Store scraper",
+    kicker: "Web scraping · Data collection · 2026",
+    blurb: "Finds games that had no update since any date you pick. The stores can't be searched by date, so a crawler decides which page to open next, saves every result at once and continues where it stopped. 29,000+ games collected, with a dashboard, filters and Excel export.",
+    stack: ["Python", "SQLite", "Streamlit", "Pandas", "Web scraping"],
+    image: {
+      src: "img/projects/scraper.webp",
+      alt: "Results page of the scraper: a table of games not updated since a chosen date, with developer, last update, installs and ratings",
+      tag: "Demo data",
+    },
+    note: "Private repository",
   },
   {
     title: "AppShelf AI: app-store data platform",
     kicker: "Data platform · 2026",
     blurb: "Scrapes Google Play and the App Store into PostgreSQL and finds apps that haven't been updated since a chosen date. Generic date-filter engine, background rescans and CSV / JSON export, behind a FastAPI service and a dashboard.",
     stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Celery", "Redis", "Playwright"],
-    link: { label: "GitHub", href: "https://github.com/moaazafzal/AppShelf-AI" },
+    image: {
+      src: "img/projects/appshelf.webp",
+      alt: "AppShelf AI dashboard with the number of matching apps, the date filter and the scan form",
+      tag: "Demo data",
+    },
+    links: [{ label: "GitHub", href: "https://github.com/moaazafzal/AppShelf-AI" }],
   },
   {
     title: "Distributed database benchmark",
     kicker: "Advanced databases · ULB · 2025",
     blurb: "A reproducible YCSB benchmark of Citus (distributed PostgreSQL), a sharded MongoDB cluster and single-node PostgreSQL in Docker, from 1K to 1M records, with a Python script that turns raw runs into summaries and plots.",
     stack: ["PostgreSQL", "Citus", "MongoDB", "YCSB", "Docker", "Pandas"],
-    note: "Course project",
+    image: {
+      src: "img/projects/benchmark.webp",
+      alt: "Bar chart of operations per second with 1M records and 8 threads: PostgreSQL 3,908, Citus 1,610, MongoDB 1,404",
+    },
+    note: "Course project, team of four",
   },
   {
     title: "Bingo vs AI: search and constraints",
     kicker: "Artificial intelligence · 2026",
     blurb: "Play Bingo against an AI that picks numbers with one of two strategies: Minimax look-ahead or a CSP-inspired constraint solver.",
     stack: ["Python", "Minimax", "CSP", "Pygame"],
-    link: { label: "GitHub", href: "https://github.com/moaazafzal/bingo-ai-project" },
+    image: {
+      src: "img/projects/bingo.webp",
+      alt: "Two 5 by 5 Bingo boards in mid-game: the player has completed 1 line, the AI 4",
+    },
+    links: [{ label: "GitHub", href: "https://github.com/moaazafzal/bingo-ai-project" }],
   },
 ];
 

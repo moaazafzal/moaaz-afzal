@@ -238,10 +238,13 @@ export function Projects() {
           Things I've built with data and AI.
         </h2>
         <div className="proj-grid">
-          {projects.map((p, i) => {
-            const inner = (
-              <>
-                <span className="proj-num mono">{String(i + 1).padStart(2, "0")}</span>
+          {projects.map((p, i) => (
+            <article className={`proj-card ${i < 4 ? "wide" : ""} ${p.links ? "linked" : ""}`} key={p.title} data-reveal>
+              <div className="proj-img">
+                <img src={asset(p.image.src)} alt={p.image.alt} width={1200} height={750} loading="lazy" decoding="async" />
+                {p.image.tag && <span className="proj-tag mono">{p.image.tag}</span>}
+              </div>
+              <div className="proj-body">
                 <span className="proj-kicker mono">{p.kicker}</span>
                 <h3>{p.title}</h3>
                 <p>{p.blurb}</p>
@@ -250,27 +253,26 @@ export function Projects() {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                <span className={`proj-cta ${p.link ? "" : "muted"}`}>
-                  {p.link ? `${p.link.label} ${p.link.href.startsWith("#") ? "→" : "↗"}` : p.note}
-                </span>
-              </>
-            );
-            return p.link ? (
-              <a
-                className="proj-card"
-                href={p.link.href}
-                key={p.title}
-                data-reveal
-                {...(p.link.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
-              >
-                {inner}
-              </a>
-            ) : (
-              <article className="proj-card" key={p.title} data-reveal>
-                {inner}
-              </article>
-            );
-          })}
+                <div className={`proj-cta ${p.links ? "" : "muted"}`}>
+                  {p.links
+                    ? p.links.map((l) => {
+                        const local = l.href.startsWith("#");
+                        return (
+                          <a
+                            href={l.href}
+                            key={l.href}
+                            aria-label={`${l.label}: ${p.title}`}
+                            {...(local ? {} : { target: "_blank", rel: "noreferrer" })}
+                          >
+                            {l.label} {local ? "→" : "↗"}
+                          </a>
+                        );
+                      })
+                    : p.note}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
         <p className="work-note" data-reveal>
           More code on{" "}

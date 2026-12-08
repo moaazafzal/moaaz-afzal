@@ -1,24 +1,14 @@
 # Status
 
-_Last updated: 2026-12-06_
-
-## Local copy
-
-The local folder was removed on 2026-12-06 to free disk space. Everything is in this repo: the only untracked files were `node_modules/`, `dist/` and `tsconfig.tsbuildinfo`, which are all rebuilt. To resume:
-
-```bash
-git clone https://github.com/moaazafzal/moaaz-afzal.git
-cd moaaz-afzal && npm install && npm run dev
-```
-
-The banner render script also needs `puppeteer-core` (not a project dependency) and a local Chrome.
+_Last updated: 2026-12-08_
 
 ## Done
 
-- One-page site positioned as **AI & Data Engineer**: hero point cloud, about with stats, three pillars (data engineering, AI & LLMs, analytics & applications), Sagora case study, five projects, career timeline, toolbox and skill sphere, "Sort the Deeds" game, contact, Ask panel.
+- One-page site positioned as **AI & Data Engineer**: hero point cloud, about with stats, three pillars (data engineering, AI & LLMs, analytics & applications), Sagora case study, seven projects, career timeline, toolbox and skill sphere, "Sort the Deeds" game, contact, Ask panel.
 - Game-developer material removed on the owner's request (2026-12-05): game work tabs, studio, store links, install counts, Fiverr reviews, Fiverr/Upwork/studio links, Games & 3D and XR skill groups.
 - Career: Data Engineer at Sagora (Jun – Sep 2026), MSc ULB & VUB (Sep 2025 – Aug 2027), Software Engineer at Leorus Games (Jan 2022 – Jul 2025: applications and analytics dashboards; C# / .NET, Python, SQL, PostgreSQL, Firebase). Roles before 2022 and the BSc are not shown (owner's request, 2026-12-05).
 - Photo is the LinkedIn profile photo; contact email is afzalmoaaz@gmail.com (same as LinkedIn).
+- 2026-12-08: HitSeer AI (links to the live site and GitHub) and the Play Store and App Store scraper (private repo, no link) added; every project has a picture; SmartStudy and the benchmark are marked as team projects; the Ask panel knows the new projects. Section checked at 1440, 1024, 820, 390 and 360 px.
 - Checked at 1440×900 and 390×844: no horizontal overflow, no console errors, game and Ask panel work with mouse, keyboard and touch.
 - Deploys to GitHub Pages from `main` through GitHub Actions.
 
@@ -40,8 +30,14 @@ The banner render script also needs `puppeteer-core` (not a project dependency) 
 - **Sagora dates**: the site follows LinkedIn (Jun – Sep 2026). One CV says 06/2022 – present.
 - **Open to work**: not stated on the site, because the LinkedIn setting is visible to recruiters only.
 
+## Keep up to date
+
+- HitSeer grows every hour: the card says 70,000+ games (74,801 on 2026-12-08). Its free hosting serves 360 MB a day; if the live link ever fails because of that, link only to GitHub.
+- Scraper: 29,679 games on 2026-12-07.
+
 ## Ideas for later
 
+- Add HitSeer AI and the scraper to the LinkedIn projects (not done, only the site was asked for).
 - Make the database benchmark repo public so its card can link to it.
 - A live demo link for SmartStudy (the Cloud Run URL returned HTTP 500 on 2026-12-05, so it is not linked).
 - Custom domain (then change `base` in `vite.config.ts` and the URLs in `index.html`).

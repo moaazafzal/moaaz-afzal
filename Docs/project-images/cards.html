@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  Source of the project card images (public/img/projects/*.webp), 1200 x 750 each.
+  Render: see render.cjs. Cards show them 390 to 610 px wide, so keep text at 24 px or more
+  (34 px or more on the three small cards: appshelf, benchmark, bingo).
+  Screenshots come from raw/. The deeds and smartstudy pictures are illustrations with made-up data.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #ecebe6; font-family: Inter, sans-serif; }
+  .shot { position: relative; width: 1200px; height: 750px; overflow: hidden; margin-bottom: 20px; background:
+      radial-gradient(70% 90% at 50% 0%, rgba(200,255,77,.10), transparent 70%),
+      radial-gradient(circle, rgba(236,235,230,.10) 1.3px, transparent 1.6px) 0 0 / 30px 30px, #0d0f13; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .win { position: absolute; border-radius: 16px; overflow: hidden; border: 1px solid rgba(236,235,230,.22); box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #171a20; }
+  .bar { height: 38px; display: flex; gap: 9px; align-items: center; padding: 0 16px; background: #1c2027; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a3f49; }
+  .bar i:first-child { background: #c8ff4d; }
+  .view { position: relative; overflow: hidden; }
+  .view img { position: absolute; display: block; }
+  .panel { position: absolute; border-radius: 18px; border: 1px solid rgba(236,235,230,.18); background: #14171d; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .paper { position: absolute; background: #ece9df; color: #26251f; border-radius: 4px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+  .ln { height: 9px; border-radius: 3px; background: #b9b5a8; margin: 13px 0; }
+  .hl { background: #c8ff4d; border-radius: 4px; padding: 2px 8px; margin-left: -8px; }
+  svg.over { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+
+<section class="shot" id="deeds">
+  <div class="paper" style="left:80px;top:58px;width:450px;height:640px;padding:40px 42px;transform:rotate(-2.2deg);font-family:Georgia,serif">
+    <div style="text-align:center;font-size:27px;font-weight:700;letter-spacing:.03em">ACTE DE CONSTITUTION</div>
+    <div class="ln" style="width:56%;margin:16px auto 26px"></div>
+    <div style="font-size:26px"><span class="hl">Exemple SRL</span></div>
+    <div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+    <div style="font-size:26px;margin-top:22px"><span class="hl">Anna Voorbeeld</span></div>
+    <div class="ln"></div><div class="ln" style="width:84%"></div>
+    <div style="font-size:26px;margin-top:22px"><span class="hl">administratrice</span></div>
+    <div class="ln"></div><div class="ln" style="width:95%"></div><div class="ln" style="width:48%"></div>
+    <div style="font-size:26px;margin-top:22px"><span class="hl">15 janvier 2026</span></div>
+    <div style="position:absolute;right:38px;bottom:34px;width:104px;height:104px;border:4px solid rgba(70,90,160,.45);border-radius:50%;transform:rotate(14deg)"><div style="margin:12px;width:72px;height:72px;border:2px solid rgba(70,90,160,.4);border-radius:50%"></div></div>
+  </div>
+  <div class="panel" style="left:664px;top:112px;width:466px;height:526px;padding:30px 34px">
+    <div class="mono" style="color:#c8ff4d;font-size:24px;padding-bottom:18px;border-bottom:1px solid rgba(236,235,230,.16)">deed</div>
+    <div id="rows"></div>
+  </div>
+  <svg class="over" viewBox="0 0 1200 750" fill="none" stroke-width="3" id="wires"></svg>
+</section>
+
+<section class="shot" id="hitseer">
+  <div class="win" style="left:50px;top:48px;width:1100px;height:654px"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="view" style="height:616px"><img src="raw/hitseer.webp" style="width:1100px;left:0;top:0" /></div></div>
+</section>
+
+<section class="shot" id="smartstudy">
+  <div class="paper" style="left:64px;top:150px;width:290px;height:400px;padding:30px 28px;transform:rotate(-2deg)">
+    <div style="font-weight:600;font-size:25px">Lecture 4</div>
+    <div class="ln" style="margin-top:22px"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:94%"></div>
+    <div style="background:#c8ff4d;border-radius:6px;padding:4px 10px;margin:20px -10px"><div class="ln" style="background:#6d8a2b"></div><div class="ln" style="background:#6d8a2b;width:90%"></div><div class="ln" style="background:#6d8a2b;width:62%"></div></div>
+    <div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:91%"></div>
+  </div>
+  <canvas id="vec" width="800" height="1000" style="position:absolute;left:370px;top:125px;width:400px;height:500px"></canvas>
+  <div class="panel" style="left:752px;top:118px;width:388px;padding:20px 24px;background:#222731;font-size:27px;line-height:1.35">What does a vector index do?</div>
+  <div class="panel" style="left:752px;top:246px;width:388px;padding:24px 24px 26px;font-size:27px;line-height:1.45">It stores embeddings, so the passages closest to a question can be found fast.
+    <div class="mono" style="margin-top:20px;display:inline-block;background:#c8ff4d;color:#0a0b0d;border-radius:8px;padding:7px 12px;font-size:24px;font-weight:600;line-height:1.3">lecture-4.pdf, p. 12</div></div>
+  <div class="mono" style="position:absolute;top:642px;left:64px;width:290px;text-align:center;font-size:24px;color:#b4b4ae">PDF</div>
+  <div class="mono" style="position:absolute;top:642px;left:400px;width:330px;text-align:center;font-size:24px;color:#b4b4ae">vector search</div>
+  <div class="mono" style="position:absolute;top:642px;left:752px;width:388px;text-align:center;font-size:24px;color:#b4b4ae">cited answer</div>
+</section>
+
+<section class="shot" id="scraper">
+  <div class="win" style="left:50px;top:40px;width:1200px;height:760px"><div class="bar"><i></i><i></i><i></i></div>
+    <!-- main column of the page, without the side menu and the contact columns -->
+    <div class="view" style="height:722px;background:#fff"><img src="raw/scraper.webp" style="width:1946px;left:-466px;top:-78px" /></div></div>
+</section>
+
+<section class="shot" id="appshelf">
+  <div class="win" style="left:50px;top:48px;width:1100px;height:760px"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="view" style="height:722px"><img src="raw/appshelf.webp" style="width:1100px;left:0;top:0" /></div></div>
+</section>
+
+<section class="shot" id="benchmark">
+  <div style="position:absolute;left:72px;top:56px;right:60px">
+    <div style="font-family:Syne;font-weight:700;font-size:50px;line-height:1.1">Operations per second</div>
+    <div style="font-size:34px;color:#b4b4ae;margin-top:12px">1M records, 8 threads</div>
+  </div>
+  <div id="bars"></div>
+</section>
+
+<section class="shot" id="bingo">
+  <!-- both boards and the score of a real game -->
+  <div class="view" style="position:absolute;inset:0;background:#12121e"><img src="raw/bingo.webp" style="width:1300px;left:-50px;top:-158px" /></div>
+</section>
+
+<script>
+  // deeds: record rows and the wires from the highlighted words
+  const rows = [["company", "Exemple SRL"], ["person", "Anna Voorbeeld"], ["role", "director"], ["date", "2026-01-15"]];
+  document.getElementById("rows").innerHTML = rows.map(([k, v]) =>
+    `<div class="row" style="padding:19px 0 17px;border-bottom:1px solid rgba(236,235,230,.1)"><div class="mono" style="font-size:22px;color:#9b9b95">${k}</div><div style="font-size:30px;font-weight:600;margin-top:4px">${v}</div></div>`).join("");
+  const o = document.getElementById("deeds").getBoundingClientRect();
+  const draw = () => {
+    const hs = [...document.querySelectorAll("#deeds .hl")], rs = [...document.querySelectorAll("#deeds .row")];
+    const grad = '<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="560" y2="0"><stop offset="0" stop-color="#5f7d1c"/><stop offset="1" stop-color="#c8ff4d"/></linearGradient></defs>';
+    document.getElementById("wires").innerHTML = grad + hs.map((h, i) => {
+      const a = h.getBoundingClientRect(), b = rs[i].getBoundingClientRect();
+      const x1 = a.right - o.left + 8, y1 = a.top - o.top + a.height / 2, x2 = 664, y2 = b.top - o.top + b.height / 2;
+      return `<path d="M${x1} ${y1} C ${x1 + 150} ${y1}, ${x2 - 130} ${y2}, ${x2} ${y2}" stroke="url(#w)"/><circle cx="${x2}" cy="${y2}" r="7" fill="#c8ff4d" stroke="#0d0f13"/>`;
+    }).join("");
+  };
+  document.fonts.ready.then(draw);
+
+  // smartstudy: passages as points, the five nearest to the question are lit (the app's default is five)
+  {
+    let s = 7; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const g = document.getElementById("vec").getContext("2d"); g.scale(2, 2);
+    const q = [215, 245], pts = [];
+    while (pts.length < 85) {
+      const p = [20 + rnd() * 350, 25 + rnd() * 450];
+      const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      if (d > 48 && Math.hypot((p[0] - 195) / 175, (p[1] - 250) / 225) < 1 && pts.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 24)) pts.push([...p, d]);
+    }
+    pts.sort((a, b) => a[2] - b[2]).forEach(([x, y], i) => {
+      if (i < 5) { g.strokeStyle = "rgba(200,255,77,.8)"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(...q); g.lineTo(x, y); g.stroke(); }
+      g.fillStyle = i < 5 ? "#c8ff4d" : "rgba(236,235,230,.34)"; g.beginPath(); g.arc(x, y, i < 5 ? 9 : 5.5, 0, 7); g.fill();
+    });
+    g.fillStyle = "#ecebe6"; g.beginPath(); g.arc(...q, 13, 0, 7); g.fill();
+    g.fillStyle = "#0d0f13"; g.beginPath(); g.arc(...q, 5, 0, 7); g.fill();
+  }
+
+  // benchmark: measured averages of six runs, read from raw/benchmark-steady.csv by render.cjs
+  window.drawBars = (data) => {
+    const max = Math.max(...data.map((d) => d.value)), W = 830;
+    document.getElementById("bars").innerHTML = data.map((d, i) => `
+      <div style="position:absolute;left:72px;top:${232 + i * 162}px">
+        <div style="font-size:36px;font-weight:500;margin-bottom:14px">${d.name} <span style="color:#9b9b95;font-weight:400">${d.note}</span></div>
+        <div style="display:flex;align-items:center;gap:22px"><div style="width:${(W * d.value) / max}px;height:46px;border-radius:0 8px 8px 0;background:${i ? "#6b707a" : "#c8ff4d"}"></div>
+        <b style="font-size:42px;font-weight:600">${Math.round(d.value).toLocaleString("en-US")}</b></div>
+      </div>`).join("");
+  };
+</script>
+</body>
+</html>

@@ -97,6 +97,7 @@ export default function App() {
           opacity: 0,
           duration: 0.9,
           ease: "power3.out",
+          clearProps: "transform,opacity", // a leftover inline transform would block the CSS hover lift
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
       });
