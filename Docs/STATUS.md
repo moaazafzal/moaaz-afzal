@@ -16,7 +16,7 @@ _Last updated: 2026-12-08_
 
 - Headline: "Data & AI Engineer | Python · SQL · PostgreSQL · ETL | LLM extraction, RAG & evaluation | MSc Computer Science (Data Science & AI) @ ULB & VUB".
 - About rewritten (data and AI focus, mentions Leorus 2022–2025 and links this site).
-- Projects added: SmartStudy (RAG on Google Cloud) and AppShelf AI, each with its GitHub link.
+- Projects added: SmartStudy (RAG on Google Cloud) and AppShelf AI, each with its GitHub link. Added 2026-12-08: HitSeer AI (Dec 2026 – present, link to the live site) and Play Store and App Store scraper (May – Dec 2026, picture with demo data), five skills each. Nothing was posted.
 - Featured: this site (first), then the Medium article on detecting AI lies.
 - Experience: Software Engineer, Leorus Games (company page linked), Jan 2022 – Jul 2025, "Built applications and custom dashboards for analytics", skills C#, .NET Framework, Python, SQL, PostgreSQL, Firebase. Headline kept, network not notified.
 - Licenses & certifications: five DataCamp course statements of accomplishment (Introduction to SQL Oct 2025, Understanding Data Engineering Oct 2025, Intermediate SQL Jan 2026, Joining Data in SQL Feb 2026, Introduction to Relational Databases in SQL Jun 2026), each with credential ID, credential URL and skills. Share-to-feed prompts skipped. DataCamp shows 0 exam certifications; the site does not list these courses yet.
@@ -37,7 +37,6 @@ _Last updated: 2026-12-08_
 
 ## Ideas for later
 
-- Add HitSeer AI and the scraper to the LinkedIn projects (not done, only the site was asked for).
 - Make the database benchmark repo public so its card can link to it.
 - A live demo link for SmartStudy (the Cloud Run URL returned HTTP 500 on 2026-12-05, so it is not linked).
 - Custom domain (then change `base` in `vite.config.ts` and the URLs in `index.html`).
